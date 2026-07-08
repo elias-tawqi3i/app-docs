@@ -51,3 +51,5 @@ src/
 - **If a component/hook is used in 2+ features, move it to `src/shared/`.** Don't leave it duplicated in one feature folder "just in case."
 - **A new feature always gets its own folder under `src/features/`**, even if it starts small. It's easier to keep it organized from day one than to refactor later.
 - **Global types are the exception, not the default.** Most types belong in the feature that owns them — only put something in `src/types/` if multiple unrelated features genuinely need it.
+
+> **Note:** API calls are **not** organized in a centralized `services/` folder by domain. They live colocated inside each feature's own `api.ts` file (e.g. `src/features/auth/api.ts`, not `services/auth.ts`). This was an explicit decision to keep API logic next to the feature that uses it, rather than separated by domain in a top-level folder.

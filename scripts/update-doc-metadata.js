@@ -18,6 +18,10 @@ const { execSync } = require('child_process');
 const CLAUDE_MD_PATH = path.join(__dirname, '..', 'CLAUDE.md');
 
 function getCurrentBranch() {
+  if (process.env.GITHUB_REF_NAME) {
+    return process.env.GITHUB_REF_NAME;
+  }
+
   try {
     return execSync('git rev-parse --abbrev-ref HEAD').toString().trim();
   } catch {

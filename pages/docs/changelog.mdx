@@ -12,6 +12,8 @@ A record of major decisions and when they changed — so "why do we do it this w
 | 2026-07-08 | Adopted GitHub Flow + release branches | Chosen over Git Flow (too heavy for team size) and trunk-based (needs feature-flag infra we don't have yet) |
 | 2026-07-08 | Adopted Sentry for error reporting from day one | |
 | 2026-07-08 | Deferred accessibility standards | Revisit once core features are stable |
+| 2026-07-08 | Confirmed API calls are colocated per feature (`src/features/*/api.ts`), not in a centralized `services/` folder | Clarified to avoid reintroducing the old app's `services/` pattern |
+| 2026-07-08 | Adopted a 6-7 prop soft cap per component, with composition patterns for anything larger | Prevents components from accumulating unmanageable prop lists over time |
 
 ## How to use this page
 

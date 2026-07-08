@@ -1,0 +1,112 @@
+---
+title: Component structure & composition
+---
+
+# Component structure & composition
+
+## Why this page exists
+
+Components tend to accumulate props over time — a new use case comes up, and it's easiest to add one more optional prop rather than rethink the shape. Do this enough times and you end up with a component that takes fifteen props, most of them optional, and nobody can tell from the call site what it actually renders. This page sets a rule of thumb for when to stop adding props and restructure instead.
+
+## The prop count rule
+
+Aim for a **soft cap of 6-7 props** per component. It's a soft cap, not a hard error — a few components will legitimately need more. But once you're past it, treat it as a signal to do one of the following rather than adding prop #8:
+
+- **Group related props into a single object.** Five props that are all about styling a badge (`badgeColor`, `badgeSize`, `badgeLabel`, `badgeIcon`, `badgeVariant`) are really one `badge` object.
+
+```tsx
+// Before
+<UserRow badgeColor="green" badgeSize="sm" badgeLabel="Pro" badgeIcon="star" badgeVariant="solid" />
+
+// After
+<UserRow badge={{ color: 'green', size: 'sm', label: 'Pro', icon: 'star', variant: 'solid' }} />
+```
+
+- **Restructure using composition.** If the props are shaping distinct sections or optional pieces of UI, that's usually a sign the component should be composed instead of configured — see below.
+
+## Composition over configuration
+
+Prefer passing `children`/slots over adding another prop to control what renders. A long prop list to configure every section of a component is harder to extend than letting the caller compose the pieces directly.
+
+A compound component is the usual pattern for this:
+
+```tsx
+function Card({ children }: { children: React.ReactNode }) {
+  return <View style={styles.card}>{children}</View>;
+}
+
+Card.Header = function CardHeader({ children }: { children: React.ReactNode }) {
+  return <View style={styles.header}>{children}</View>;
+};
+
+Card.Body = function CardBody({ children }: { children: React.ReactNode }) {
+  return <View style={styles.body}>{children}</View>;
+};
+
+Card.Footer = function CardFooter({ children }: { children: React.ReactNode }) {
+  return <View style={styles.footer}>{children}</View>;
+};
+```
+
+```tsx
+<Card>
+  <Card.Header>
+    <Text>Profile</Text>
+  </Card.Header>
+  <Card.Body>
+    <Text>Details go here</Text>
+  </Card.Body>
+  <Card.Footer>
+    <Button label="Save" onPress={onSave} />
+  </Card.Footer>
+</Card>
+```
+
+This scales better than a `<Card title="..." footerButtonLabel="..." showFooter={...}>` prop list — new sections or variants are handled by composing differently at the call site, not by adding more props to `Card` itself.
+
+## Container vs presentational separation
+
+Components that fetch data (via TanStack Query or Zustand) should stay separate from components that just render UI. The "smart" (container) component handles data fetching and passes minimal, clean props down to a "dumb" (presentational) component that only knows how to render what it's given.
+
+```tsx
+// Container — fetches data, no rendering logic of its own
+function UserProfileContainer({ userId }: { userId: string }) {
+  const { data, isLoading } = useUserQuery(userId);
+
+  if (isLoading || !data) return <LoadingSpinner />;
+
+  return <UserProfile name={data.name} avatarUrl={data.avatarUrl} />;
+}
+
+// Presentational — only renders what it's given
+type UserProfileProps = {
+  name: string;
+  avatarUrl: string;
+};
+
+function UserProfile({ name, avatarUrl }: UserProfileProps) {
+  return (
+    <View>
+      <Image source={{ uri: avatarUrl }} />
+      <Text>{name}</Text>
+    </View>
+  );
+}
+```
+
+This keeps the presentational component easy to reuse and easy to test — it doesn't care where its data came from. It also naturally keeps prop counts down, since the presentational component only receives what it needs to render, not raw query state.
+
+## Subfolder structure for complex components
+
+When a component and its sub-pieces grow large enough that a single file gets unwieldy, give it its own folder instead of one large file:
+
+```
+src/shared/components/
+  portal-dashboard/
+    portal-dashboard.tsx
+    portal-dashboard-header.tsx
+    portal-dashboard-sidebar.tsx
+    portal-dashboard.styles.ts
+```
+
+The folder name matches the component name, and the main component file (`portal-dashboard.tsx`) is what other code imports. This keeps a complex component's internals organized without forcing every small component in the codebase into the same folder-per-component structure — a component that's just one file stays one file.

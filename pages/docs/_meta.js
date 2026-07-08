@@ -1,0 +1,20 @@
+export default {
+     'getting-started': 'Getting started',
+     'project-overview': 'Project overview',
+     'folder-structure': 'Folder structure & architecture',
+     'naming-conventions': 'Naming & file conventions',
+     'component-structure': 'Component structure & composition',
+     'typescript-conventions': 'TypeScript conventions',
+     'styling-guide': 'Styling guide',
+     'state-management': 'State management',
+     'forms': 'Forms',
+     'environment-variables': 'Environment variables',
+     'branching-strategy': 'Git & branching strategy',
+     'git-command-reference': 'Git command reference',
+     'code-review': 'Code review process',
+     'error-handling-logging': 'Error handling & logging',
+     'testing': 'Testing',
+     'build-release': 'Build & release process',
+     'contacts': 'Contacts & ownership',
+     'changelog': 'Changelog / decision log'
+   }

@@ -1,0 +1,21 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 28px;
+  width: auto;
+}
+
+.dark {
+  display: none;
+}
+
+:global(html.dark) .light {
+  display: none;
+}
+
+:global(html.dark) .dark {
+  display: inline-block;
+}
