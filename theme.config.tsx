@@ -22,7 +22,7 @@ const config: DocsThemeConfig = {
   },
   docsRepositoryBase: 'https://github.com/elias-tawqi3i/tawqi3i',
   footer: {
-    text: 'Tawqi3i Mobile Team',
+    content: 'Tawqi3i Mobile Team',
   },
 }
 
