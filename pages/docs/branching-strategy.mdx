@@ -1,0 +1,56 @@
+---
+title: Git & branching strategy
+---
+
+# Git & branching strategy
+
+We use **GitHub Flow + release branches**: simple day-to-day branching, with a temporary release branch cut only when preparing an App Store submission.
+
+## Branches
+
+| Branch | Purpose | Branches off | Merges into |
+|---|---|---|---|
+| `main` | Always stable and deployable | — | — |
+| `feature/*` | New work, in progress | `main` | `main` |
+| `release/x.y.z` | Stabilizing a specific version before App Store submission | `main` | `main` |
+| `hotfix/*` | Urgent fix for a live bug | `main` | `main` (and cherry-picked into an open `release/*` if one exists) |
+
+## Day-to-day workflow
+
+1. Branch off `main`: `git checkout -b feature/short-description`
+2. Commit as you go (see commit convention below).
+3. Push and open a Pull Request into `main`.
+4. Self-review (see [Code review process](./code-review.md)), then merge.
+
+## Preparing a release
+
+1. Cut `release/x.y.z` from `main` once the app is feature-complete for that version.
+2. Only bug fixes and stabilization changes go into the release branch — no new features.
+3. Submit the build via Xcode.
+4. Once approved, merge `release/x.y.z` back into `main` and tag it: `git tag vx.y.z && git push origin vx.y.z`.
+
+## Handling an urgent fix mid-feature
+
+If an urgent fix needs to ship before an in-progress feature branch is done:
+
+1. Branch the fix off `main` directly (not off your feature branch): `git checkout main && git checkout -b hotfix/short-description`
+2. Merge it into `main` and release it.
+3. Sync your in-progress feature branch so it doesn't drift: `git checkout feature/your-branch && git merge main`
+4. If a `release/*` branch is already open and needs the same fix, cherry-pick it in: `git cherry-pick <commit-hash>`
+
+## Commit messages: Conventional Commits
+
+```
+feat: add username change screen
+fix: correct crash on expired session token
+chore: bump expo sdk to 51
+refactor: extract shared button component
+docs: update environment variables list
+test: add tests for username validation
+```
+
+Format: `<type>: <short description>`. This keeps history scannable and enables automatic changelog generation later.
+
+## Quick reference
+
+See the full [Git command reference](./git-command-reference.md) for common commands with examples.

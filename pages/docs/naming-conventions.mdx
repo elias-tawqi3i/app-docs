@@ -1,0 +1,46 @@
+---
+title: Naming & file conventions
+---
+
+# Naming & file conventions
+
+## File naming: kebab-case, everywhere
+
+No exceptions for components — everything is kebab-case.
+
+| Type | Example |
+|---|---|
+| Component | `button.tsx`, `username-form.tsx` |
+| Hook | `use-auth.ts`, `use-username-form.ts` |
+| Utility | `format-date.ts` |
+| Types file | `types.ts` |
+| API file | `api.ts` |
+
+## Component exports: named exports only
+
+No default exports for components (or anything else, where avoidable).
+
+```ts
+// Good
+export function Button({ label, onPress }: ButtonProps) { ... }
+
+// Avoid
+export default function Button({ label, onPress }: ButtonProps) { ... }
+```
+
+Why: the exported name is always explicit and matches what you import, which avoids the common "this file exports `Button` but the file is `index.tsx`" confusion, and plays better with IDE auto-import.
+
+## Code-level naming
+
+| What | Convention | Example |
+|---|---|---|
+| Variables & functions | camelCase | `getUserProfile`, `isLoading` |
+| Components | PascalCase (the exported identifier itself) | `export function UsernameForm()` |
+| Hooks | camelCase, prefixed with `use` | `useAuth`, `useUsernameForm` |
+| Types | PascalCase | `type UserProfile = {...}` |
+| Constants (true constants, not config) | UPPER_SNAKE_CASE | `MAX_USERNAME_LENGTH` |
+| Zustand stores | camelCase, suffixed with `Store` | `useAuthStore` |
+
+## Folder naming
+
+Folders under `src/features/` are kebab-case and named after the feature, matching the route name where possible (e.g. `business-portal` folder for the `/business-portal` route).

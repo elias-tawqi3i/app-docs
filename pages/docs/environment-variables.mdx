@@ -1,0 +1,50 @@
+---
+title: Environment variables
+---
+
+# Environment variables
+
+We use `.env` files, loaded via Expo's built-in support (`app.config.js` + `expo-constants`). Files are gitignored — they never get committed.
+
+## Important: the `EXPO_PUBLIC_` prefix
+
+Expo only inlines variables into the JS bundle if they're prefixed with `EXPO_PUBLIC_`. Anything without that prefix is **not** accessible in app code at runtime — it's only usable inside `app.config.js` itself (e.g. for build-time logic).
+
+**Because `EXPO_PUBLIC_` variables get bundled into the client app, they are visible to anyone who inspects the app bundle.** Never put real secrets (private API keys, signing secrets) in an `EXPO_PUBLIC_` variable — only things that are safe to be public, like a public API base URL or a public analytics key.
+
+## Current variables
+
+> Keep this table up to date whenever a variable is added, removed, or its owner changes.
+
+| Variable | Purpose | Where to get the real value | Owner |
+|---|---|---|---|
+| `EXPO_PUBLIC_API_BASE_URL` | Base URL for the REST API | Backend contact | _TBD_ |
+| `EXPO_PUBLIC_SENTRY_DSN` | Sentry crash reporting endpoint | Sentry project settings | _TBD_ |
+
+*(Placeholder table — fill in actual variables as they're introduced. See "How to add a new one" below.)*
+
+## Setup
+
+1. Copy the example file: `cp .env.example .env`
+2. Fill in real values (see table above for where to find them).
+3. Restart the Expo dev server — env changes are not hot-reloaded.
+
+## How to add a new environment variable
+
+1. Add it to `.env.example` with a placeholder value (never a real one), so new contributors know it exists.
+2. Add it to your local `.env` with the real value.
+3. If the app needs it at runtime, make sure it's prefixed `EXPO_PUBLIC_`.
+4. Reference it in code via `process.env.EXPO_PUBLIC_YOUR_VAR_NAME`.
+5. Update the table above in this doc — variable name, purpose, where to get it, and who owns it.
+6. Mention the new variable in your PR description so reviewers know to set it locally too.
+
+## `.env.example` template
+
+```
+EXPO_PUBLIC_API_BASE_URL=
+EXPO_PUBLIC_SENTRY_DSN=
+```
+
+## Who to contact
+
+For questions about backend-related variables (API URLs, keys), contact the backend owner — see [Contacts & ownership](./contacts.md). This section is a placeholder until that contact is filled in.

@@ -1,0 +1,51 @@
+---
+title: State management
+---
+
+# State management
+
+We split state into two categories, handled by two different tools. Mixing them up is the most common mistake — use this page to decide which one applies.
+
+## Zustand — global client state
+
+Use for state that:
+- Doesn't come from the server
+- Needs to be accessed across multiple, unrelated parts of the app
+
+Examples: auth session, theme preference, app-wide UI flags (e.g. "onboarding complete").
+
+```ts
+// src/lib/stores/auth-store.ts
+import { create } from 'zustand';
+
+type AuthStore = {
+  user: User | null;
+  setUser: (user: User | null) => void;
+};
+
+export const useAuthStore = create<AuthStore>((set) => ({
+  user: null,
+  setUser: (user) => set({ user }),
+}));
+```
+
+## TanStack Query — server state
+
+Use for **anything that comes from the API**: fetching, caching, loading/error states, retries, and re-fetching. Never store server data in Zustand or `useState` at the top level — TanStack Query already solves caching, deduping, and staleness for you.
+
+```ts
+// src/features/business-portal/api.ts
+export function useBusinessPortalData() {
+  return useQuery({
+    queryKey: ['business-portal'],
+    queryFn: fetchBusinessPortalData,
+  });
+}
+```
+
+## Rule of thumb
+
+Ask: **"Does this data live on the server?"**
+- Yes → TanStack Query.
+- No, but multiple unrelated screens need it → Zustand.
+- No, and only one screen/component needs it → local `useState`, nothing more.

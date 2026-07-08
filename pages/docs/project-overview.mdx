@@ -1,0 +1,39 @@
+---
+title: Project overview
+---
+
+# Project overview
+
+## Why this rewrite exists
+
+The previous React Native app grew organically over time without consistent conventions, which made it increasingly slow to build on and error-prone to change. This app is a from-scratch rebuild on Expo, with the explicit goal of staying maintainable as the team grows from 1 person to 3–6.
+
+## Core principles
+
+- **Consistency over cleverness.** A predictable pattern that everyone follows beats a clever one-off solution.
+- **Colocate related code.** Code that changes together should live together (see [Folder structure](./folder-structure.md)).
+- **Documented decisions.** If we choose an approach for a non-obvious reason, it's written down here — not just known by one person.
+- **Small, reviewable changes.** Prefer several small PRs over one large one.
+
+## Tech stack summary
+
+| Layer | Choice |
+|---|---|
+| Framework | Expo (React Native) |
+| Navigation | Expo Router |
+| Styling | `StyleSheet.create` (no styling library) |
+| Global state | Zustand |
+| Server state / data fetching | TanStack Query |
+| Forms | React Hook Form |
+| Backend | REST API (custom backend) |
+| Testing | Jest + React Native Testing Library |
+| Linting/formatting | ESLint + Prettier, enforced via Husky pre-commit hooks |
+| Error/crash reporting | Sentry |
+| Build & release | Local build, submitted via Xcode |
+| Language | TypeScript (moderate strictness) |
+
+Each of these has its own dedicated page with the reasoning and conventions — see the sidebar.
+
+## Who owns this documentation
+
+See [Contacts & ownership](./contacts.md). This documentation is a living reference — if you find it out of date or wrong, fix it in the same PR as your code change, don't just work around it.

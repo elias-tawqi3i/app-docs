@@ -1,0 +1,99 @@
+---
+title: Git command reference
+---
+
+# Git command reference
+
+Quick lookup for common commands, grouped by what you're trying to do. Each has one real-world example.
+
+---
+
+## Everyday basics
+
+| Command | What it does | Example |
+|---|---|---|
+| `git status` | Shows what's changed, staged, or untracked | `git status` |
+| `git add <file>` | Stages a file to be included in the next commit | `git add src/screens/Login.tsx` |
+| `git add .` | Stages everything changed in the current folder | `git add .` |
+| `git commit -m "<message>"` | Saves a checkpoint of staged changes | `git commit -m "add validation to username field"` |
+| `git push` | Sends your local commits to the remote (GitHub) | `git push origin feature/change-username` |
+| `git pull` | Fetches and merges the latest remote changes into your current branch | `git pull origin main` |
+| `git fetch` | Downloads remote changes without merging them yet | `git fetch origin` |
+| `git log --oneline` | Shows commit history, one line per commit | `git log --oneline -10` |
+| `git diff` | Shows unstaged changes line by line | `git diff src/utils/format.ts` |
+
+---
+
+## Branching
+
+| Command | What it does | Example |
+|---|---|---|
+| `git branch` | Lists local branches | `git branch` |
+| `git checkout -b <name>` | Creates and switches to a new branch | `git checkout -b feature/business-portal` |
+| `git switch <name>` | Switches to an existing branch (modern alternative to checkout) | `git switch main` |
+| `git checkout <name>` | Switches to an existing branch | `git checkout feature/change-username` |
+| `git branch -d <name>` | Deletes a branch (only if fully merged) | `git branch -d feature/change-username` |
+| `git branch -D <name>` | Force-deletes a branch, merged or not | `git branch -D feature/old-experiment` |
+| `git push origin --delete <name>` | Deletes a branch on the remote (GitHub) | `git push origin --delete feature/old-experiment` |
+
+---
+
+## Merging & syncing branches
+
+| Command | What it does | Example |
+|---|---|---|
+| `git merge <branch>` | Merges another branch's changes into your current branch | `git merge main` (run while on `feature/business-portal`, to sync it) |
+| `git rebase <branch>` | Replays your commits on top of another branch's latest commit (alternative to merge, cleaner history) | `git rebase main` |
+| `git merge --abort` | Cancels a merge that's stuck in conflicts | `git merge --abort` |
+| `git rebase --abort` | Cancels a rebase that's stuck in conflicts | `git rebase --abort` |
+
+---
+
+## Picking specific changes
+
+| Command | What it does | Example |
+|---|---|---|
+| `git cherry-pick <hash>` | Applies one specific commit from another branch onto your current branch | `git cherry-pick a3f9c1d` |
+| `git cherry-pick --abort` | Cancels an in-progress cherry-pick with conflicts | `git cherry-pick --abort` |
+| `git stash` | Temporarily shelves uncommitted changes so you can switch branches cleanly | `git stash` |
+| `git stash pop` | Brings back the most recently stashed changes | `git stash pop` |
+
+---
+
+## Undoing things
+
+| Command | What it does | Example |
+|---|---|---|
+| `git revert <hash>` | Creates a new commit that undoes a specific past commit (safe for shared/pushed branches) | `git revert 7b2e410` |
+| `git reset --soft <hash>` | Moves the branch pointer back, keeps your changes staged | `git reset --soft HEAD~1` |
+| `git reset --hard <hash>` | Moves the branch pointer back and discards those changes entirely (use with caution) | `git reset --hard HEAD~1` |
+| `git rebase -i HEAD~<n>` | Interactive rebase — reorder, edit, squash, or drop your last n commits (only before pushing/sharing) | `git rebase -i HEAD~6` (then mark commit 4 as `drop`) |
+| `git commit --amend` | Edits the most recent commit (message or staged changes) | `git commit --amend -m "fix typo in commit message"` |
+
+---
+
+## Tags & releases
+
+| Command | What it does | Example |
+|---|---|---|
+| `git tag <name>` | Marks a specific commit as a named release point | `git tag v2.5.0` |
+| `git push origin <tag>` | Pushes a tag to the remote | `git push origin v2.5.0` |
+| `git tag -l` | Lists all tags | `git tag -l` |
+
+---
+
+## Inspecting things
+
+| Command | What it does | Example |
+|---|---|---|
+| `git show <hash>` | Shows the full details of a specific commit | `git show a3f9c1d` |
+| `git blame <file>` | Shows who last changed each line of a file, and in which commit | `git blame src/screens/Login.tsx` |
+| `git log --graph --oneline --all` | Visual text graph of all branches and how they connect | `git log --graph --oneline --all` |
+
+---
+
+## Rule-of-thumb reminders
+
+- **Rebase before you push/share a branch. Revert after.** Rewriting shared history causes conflicts for everyone else who has that branch.
+- **Cherry-pick** = grab one commit onto a different branch. **Merge** = bring in everything from a branch. **Rebase** = replay your branch's commits on top of another's latest state.
+- Commit often, in small logical chunks — it's what makes `cherry-pick`, `revert`, and `blame` actually useful later.

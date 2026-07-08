@@ -1,0 +1,31 @@
+---
+title: Error handling & logging
+---
+
+# Error handling & logging
+
+We use **Sentry** for crash and error reporting from day one.
+
+## Setup
+
+1. Install: `npx expo install @sentry/react-native`
+2. Initialize it once, at app startup (e.g. in the root layout file), using the `EXPO_PUBLIC_SENTRY_DSN` environment variable — see [Environment variables](./environment-variables.md).
+3. Wrap the root component per Sentry's Expo setup instructions so unhandled errors are automatically captured.
+
+## Conventions
+
+- **Never swallow errors silently.** An empty `catch {}` block is not acceptable — at minimum, log it; ideally, report it to Sentry and show the user appropriate feedback.
+- **Use try/catch around API calls and other operations that can fail** (network requests, file access, parsing). TanStack Query already handles error states for queries/mutations — surface `error` from the hook rather than wrapping query calls in try/catch yourself.
+- **Manually report caught errors that are still noteworthy:**
+  ```ts
+  import * as Sentry from '@sentry/react-native';
+
+  try {
+    await riskyOperation();
+  } catch (error) {
+    Sentry.captureException(error);
+    // show user-facing feedback here
+  }
+  ```
+- **Add context before reporting**, where useful, so errors are actionable in Sentry (e.g. `Sentry.setContext('feature', { name: 'business-portal' })`).
+- **Avoid `console.log` in committed code** for debugging — remove it before opening a PR (this is on the self-review checklist). `console.warn`/`console.error` are fine for genuinely actionable warnings.

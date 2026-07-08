@@ -1,0 +1,23 @@
+---
+title: Build & release process
+---
+
+# Build & release process
+
+Currently, builds are done locally and submitted through Xcode — there is no automated CI/CD pipeline (like EAS Build or GitHub Actions) yet.
+
+## Process
+
+1. Make sure `main` (or the relevant `release/x.y.z` branch — see [Branching strategy](./branching-strategy.md)) is in the state you want to ship.
+2. Bump the version number in `app.json`/`app.config.js`.
+3. Build locally:
+   ```
+   npx expo prebuild
+   ```
+4. Open the generated iOS project in Xcode and archive the build.
+5. Submit through Xcode Organizer to App Store Connect.
+6. Once approved and released, tag the commit: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+## A note for later
+
+This manual process works today but has a known downside: it depends on one specific machine's environment, which creates "works on my machine" risk as the team grows. **EAS Build** (Expo's own cloud build service) is worth adopting once the team expands past one person — it removes local-machine dependency and can be automated to trigger from `release/*` branches. This isn't decided yet; revisit this page when the team grows.

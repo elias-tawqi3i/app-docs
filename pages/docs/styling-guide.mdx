@@ -1,0 +1,40 @@
+---
+title: Styling guide
+---
+
+# Styling guide
+
+We use plain `StyleSheet.create` — no styling library (no NativeWind, styled-components, or Tamagui).
+
+## Why
+
+Keeps the app close to vanilla React Native/Expo with no extra abstraction layer to learn, no additional dependency to keep updated, and no compiler/config overhead. For a small team starting fresh, this keeps things simple and debuggable.
+
+## Conventions
+
+- Each component's styles live in a `styles` object at the bottom of the same file, created with `StyleSheet.create`.
+
+```tsx
+export function Button({ label, onPress }: ButtonProps) {
+  return (
+    <Pressable style={styles.container} onPress={onPress}>
+      <Text style={styles.label}>{label}</Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+  },
+  label: {
+    fontSize: 16,
+    fontWeight: '500',
+  },
+});
+```
+
+- **Shared design tokens** (colors, spacing, font sizes) live in `src/shared/theme.ts` and are imported wherever needed — don't hardcode hex values or magic numbers directly in a component's styles.
+- Avoid inline `style={{ ... }}` props except for truly dynamic, per-instance values (e.g. a computed width). Static styles always go through `StyleSheet.create`.

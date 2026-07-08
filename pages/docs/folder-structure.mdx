@@ -1,0 +1,53 @@
+---
+title: Folder structure & architecture
+---
+
+# Folder structure & architecture
+
+We use a **feature-based structure**, with Expo Router handling only routing.
+
+## Why not a type-based structure (`/components`, `/hooks`, `/utils` at the root)?
+
+Type-based folders scale badly once you have more than a handful of features — you end up with dozens of unrelated files in one folder, and understanding a single feature means jumping across four different directories. Feature-based colocation keeps everything related to one feature in one place.
+
+## The structure
+
+```
+app/                          # Expo Router screens only — routing + layout, kept thin
+  (tabs)/
+    index.tsx
+    profile.tsx
+  business-portal/
+    index.tsx
+
+src/
+  features/
+    business-portal/
+      components/             # Components used only within this feature
+      hooks/                  # Hooks used only within this feature
+      api.ts                  # API calls for this feature
+      types.ts                # Types used only within this feature
+    change-username/
+      components/
+      hooks/
+      api.ts
+
+  shared/                     # Used across 2+ features
+    components/               # Button, Input, Card, etc.
+    hooks/
+    utils/
+
+  lib/                        # Third-party setup / app-wide singletons
+    api-client.ts              # axios/fetch instance
+    query-client.ts             # TanStack Query client config
+    stores/                     # Zustand stores
+
+  types/                      # Truly global types only (User, ApiResponse, navigation params)
+```
+
+## Rules of thumb
+
+- **`app/` files should be thin.** A screen file imports and renders a component from `src/features/*` — it shouldn't contain business logic, API calls, or large chunks of JSX directly.
+- **If a component/hook is used in 2+ features, move it to `src/shared/`.** Don't leave it duplicated in one feature folder "just in case."
+- **A new feature always gets its own folder under `src/features/`**, even if it starts small. It's easier to keep it organized from day one than to refactor later.
+- **Global types are the exception, not the default.** Most types belong in the feature that owns them — only put something in `src/types/` if multiple unrelated features genuinely need it.

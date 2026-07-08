@@ -1,0 +1,32 @@
+---
+title: Code review process
+---
+
+# Code review process
+
+## Right now (solo)
+
+Every PR still goes through a **self-review** before merging — open your own PR on GitHub and read the diff as if it were someone else's code. Seeing changes as a diff (rather than in your editor) reliably surfaces things you're otherwise blind to.
+
+**Self-review checklist:**
+- [ ] Builds and runs without errors
+- [ ] Existing tests still pass; new logic has new tests
+- [ ] No leftover `console.log`, commented-out code, or stray TODOs
+- [ ] Follows naming/folder conventions (see [Naming conventions](./naming-conventions.md), [Folder structure](./folder-structure.md))
+- [ ] UI changes checked on at least two screen sizes
+- [ ] New environment variables (if any) documented in [Environment variables](./environment-variables.md)
+
+## Once the team grows past one person
+
+**Every PR requires at least one peer approval before merging — no exceptions.** This isn't a formality: it catches issues the author can't see, and keeps everyone aware of what's changing across the codebase.
+
+- Reviewers check against the same checklist above, plus whether the approach makes sense architecturally.
+- Use **Request changes** for anything blocking, **Comment** for non-blocking suggestions.
+- Aim to review open PRs within one business day so work doesn't stall.
+
+## PR description expectations
+
+Every PR description should briefly cover:
+- What changed and why
+- Any new environment variables introduced
+- Anything the reviewer should pay special attention to

@@ -1,0 +1,51 @@
+---
+title: TypeScript conventions
+---
+
+# TypeScript conventions
+
+## `type` over `interface`
+
+We use `type` for everything — object shapes, unions, utility types.
+
+```ts
+// Good
+type UserProfile = {
+  id: string;
+  username: string;
+};
+
+type Status = 'idle' | 'loading' | 'error' | 'success';
+```
+
+Why: `interface`'s main advantages (declaration merging, `extends` chains) rarely matter in application code, while `type` also handles unions and mapped types that `interface` can't. Having one consistent rule avoids the "which one do I use here?" question entirely.
+
+## Where types live
+
+- **Feature-specific types** go in that feature's `types.ts` (e.g. `src/features/business-portal/types.ts`).
+- **Global/shared types** (used by 2+ unrelated features) go in `src/types/`.
+- Don't create a `types.ts` file "just in case" — only add one once a feature actually has types to define.
+
+## Strictness
+
+`tsconfig.json` runs in **moderate strict mode**:
+
+```json
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": false,
+    "noImplicitReturns": true
+  }
+}
+```
+
+`strict: true` is non-negotiable — it catches real bugs. We're slightly more lenient on things like unused function parameters, which come up often in callback signatures and aren't worth fighting.
+
+## Practical rules
+
+- Avoid `any`. If you genuinely don't know the shape yet, use `unknown` and narrow it.
+- Prefer explicit return types on exported functions — it documents intent and catches mistakes when the implementation changes.
+- Use TanStack Query's generics to type API responses rather than casting (`as`).
+- Component props are typed inline or via a `type ComponentNameProps = {...}` declared just above the component, not in a separate file unless shared.

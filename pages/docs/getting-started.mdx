@@ -1,0 +1,52 @@
+---
+title: Getting started
+---
+
+# Getting started
+
+This page gets a new contributor from zero to a running app on their machine.
+
+## Prerequisites
+
+- Node.js (LTS version)
+- Xcode (for iOS builds/simulator)
+- Watchman (recommended): `brew install watchman`
+- Git access to this repository
+
+## Setup steps
+
+1. Clone the repo:
+   ```
+   git clone <repo-url>
+   cd <repo-name>
+   ```
+2. Install dependencies:
+   ```
+   npm install
+   ```
+3. Set up your environment variables — copy the example file and fill in real values:
+   ```
+   cp .env.example .env
+   ```
+   See [Environment variables](./environment-variables.md) for where to find real values.
+4. Start the app:
+   ```
+   npx expo start
+   ```
+5. Run on iOS simulator by pressing `i` in the terminal, or scan the QR code with Expo Go on a physical device.
+
+## Before you start contributing
+
+Read these pages in order — they're short, and skipping them is the #1 cause of inconsistent PRs:
+
+1. [Folder structure & architecture](./folder-structure.md)
+2. [Naming & file conventions](./naming-conventions.md)
+3. [TypeScript conventions](./typescript-conventions.md)
+4. [Git & branching strategy](./branching-strategy.md)
+5. [Code review process](./code-review.md)
+
+## Common issues
+
+- **Metro bundler cache issues**: `npx expo start -c` clears the cache.
+- **Pods out of date (iOS)**: `cd ios && pod install && cd ..`
+- **Env vars not picked up**: restart the Expo dev server after editing `.env` — it doesn't hot-reload env changes.

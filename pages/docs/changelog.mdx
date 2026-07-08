@@ -1,0 +1,18 @@
+---
+title: Changelog / decision log
+---
+
+# Changelog / decision log
+
+A record of major decisions and when they changed — so "why do we do it this way?" always has an answer.
+
+| Date | Decision | Notes |
+|---|---|---|
+| 2026-07-08 | Adopted Expo Router, StyleSheet, Zustand, TanStack Query, React Hook Form, Jest + RNTL | Initial stack decisions for the from-scratch rewrite |
+| 2026-07-08 | Adopted GitHub Flow + release branches | Chosen over Git Flow (too heavy for team size) and trunk-based (needs feature-flag infra we don't have yet) |
+| 2026-07-08 | Adopted Sentry for error reporting from day one | |
+| 2026-07-08 | Deferred accessibility standards | Revisit once core features are stable |
+
+## How to use this page
+
+Add a row whenever a foundational decision is made or changed — not every small code change, just things that would otherwise require someone to ask "why is it like this?" in a year. Keep it append-only; don't delete old rows even if a decision is later reversed — add a new row noting the reversal instead.

@@ -1,0 +1,46 @@
+---
+title: Forms
+---
+
+# Forms
+
+We use React Hook Form for all forms — no plain controlled `useState` inputs for anything beyond a single, trivial field.
+
+## Basic pattern
+
+```tsx
+type UsernameFormValues = {
+  username: string;
+};
+
+function UsernameForm() {
+  const { control, handleSubmit, formState: { errors } } = useForm<UsernameFormValues>({
+    defaultValues: { username: '' },
+  });
+
+  const onSubmit = (values: UsernameFormValues) => {
+    // call the feature's api.ts function here
+  };
+
+  return (
+    <>
+      <Controller
+        control={control}
+        name="username"
+        rules={{ required: 'Username is required' }}
+        render={({ field }) => (
+          <TextInput value={field.value} onChangeText={field.onChange} />
+        )}
+      />
+      {errors.username && <Text>{errors.username.message}</Text>}
+      <Button label="Save" onPress={handleSubmit(onSubmit)} />
+    </>
+  );
+}
+```
+
+## Conventions
+
+- Define a `type <FormName>Values = {...}` for every form's shape.
+- Validation rules live inline via `rules={...}` for simple cases. For more complex validation, use a schema library (e.g. Zod) with `@hookform/resolvers` — check with the team before introducing a new validation library.
+- Submission logic (the actual API call) lives in the feature's `api.ts`, not inline in the component — the form component calls it, it doesn't define it.
