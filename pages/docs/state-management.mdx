@@ -34,11 +34,11 @@ export const useAuthStore = create<AuthStore>((set) => ({
 Use for **anything that comes from the API**: fetching, caching, loading/error states, retries, and re-fetching. Never store server data in Zustand or `useState` at the top level — TanStack Query already solves caching, deduping, and staleness for you.
 
 ```ts
-// src/features/business-portal/api.ts
-export function useBusinessPortalData() {
+// src/features/document-signing/api.ts
+export function useDocumentSigningData() {
   return useQuery({
-    queryKey: ['business-portal'],
-    queryFn: fetchBusinessPortalData,
+    queryKey: ['document-signing'],
+    queryFn: fetchDocumentSigningData,
   });
 }
 ```

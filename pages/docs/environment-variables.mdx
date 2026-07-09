@@ -12,16 +12,45 @@ Expo only inlines variables into the JS bundle if they're prefixed with `EXPO_PU
 
 **Because `EXPO_PUBLIC_` variables get bundled into the client app, they are visible to anyone who inspects the app bundle.** Never put real secrets (private API keys, signing secrets) in an `EXPO_PUBLIC_` variable — only things that are safe to be public, like a public API base URL or a public analytics key.
 
+## A note on dropped variables
+
+`DEPLOYMENT_KEY_IOS` / `DEPLOYMENT_KEY_ANDROID` and `APPSECRET_IOS` / `APPSECRET_ANDROID` existed in the old app but were dead config — no active consumer, CodePush was never installed. They are intentionally not carried over to this app. If CodePush or similar is adopted in the future, add relevant keys back here with proper documentation at that time, and ensure they are **not** prefixed `EXPO_PUBLIC_`, since they'd be signing/build secrets, not runtime values.
+
 ## Current variables
 
 > Keep this table up to date whenever a variable is added, removed, or its owner changes.
 
 | Variable | Purpose | Where to get the real value | Owner |
 |---|---|---|---|
-| `EXPO_PUBLIC_API_BASE_URL` | Base URL for the REST API | Backend contact | _TBD_ |
+| `EXPO_PUBLIC_API_URL` | Base URL for the main REST API | Backend contact | _TBD_ |
+| `EXPO_PUBLIC_BUSINESS_API_URL` | Base URL for business portal API | Backend contact | _TBD_ |
+| `EXPO_PUBLIC_DOCUMENT_URL` | Base URL for document service | Backend contact | _TBD_ |
 | `EXPO_PUBLIC_SENTRY_DSN` | Sentry crash reporting endpoint | Sentry project settings | _TBD_ |
+| `EXPO_PUBLIC_SENTRY_ENV` | Environment tag sent to Sentry (development/staging/production) | Set manually per environment file | _TBD_ |
 
-*(Placeholder table — fill in actual variables as they're introduced. See "How to add a new one" below.)*
+### Dev-only test credentials
+
+These exist ONLY in `.env.development` and are never present in `.env.staging` or `.env.production`. They're test account logins used for local development convenience and must never point to real user accounts.
+
+| Variable | Purpose |
+|---|---|
+| `EXPO_PUBLIC_DEV_SAAS_EMAIL` / `EXPO_PUBLIC_DEV_SAAS_PASSWORD` | Test SaaS-tier account |
+| `EXPO_PUBLIC_DEV_BIZ_BASIC_EMAIL` / `EXPO_PUBLIC_DEV_BIZ_BASIC_PASSWORD` | Test business (basic role) account |
+| `EXPO_PUBLIC_DEV_BIZ_ADMIN_EMAIL` / `EXPO_PUBLIC_DEV_BIZ_ADMIN_PASSWORD` | Test business (admin role) account |
+
+## Multiple environments
+
+There are three environment files: `.env.development`, `.env.staging`, `.env.production` — all gitignored, never committed with real values.
+
+A `.env.example` in the repo lists every key with blank/placeholder values so contributors know the full set that needs to exist.
+
+To switch which environment you're building against, run `./scripts/select-env.sh <environment>` (e.g. `./scripts/select-env.sh staging`) before opening Xcode — this copies the right file into the active `.env`.
+
+```bash
+#!/bin/bash
+cp ".env.$1" .env
+echo "Active environment: $1"
+```
 
 ## Setup
 
@@ -41,10 +70,21 @@ Expo only inlines variables into the JS bundle if they're prefixed with `EXPO_PU
 ## `.env.example` template
 
 ```
-EXPO_PUBLIC_API_BASE_URL=
+EXPO_PUBLIC_API_URL=
+EXPO_PUBLIC_BUSINESS_API_URL=
+EXPO_PUBLIC_DOCUMENT_URL=
 EXPO_PUBLIC_SENTRY_DSN=
+EXPO_PUBLIC_SENTRY_ENV=
+
+# Dev-only test credentials — .env.development only
+EXPO_PUBLIC_DEV_SAAS_EMAIL=
+EXPO_PUBLIC_DEV_SAAS_PASSWORD=
+EXPO_PUBLIC_DEV_BIZ_BASIC_EMAIL=
+EXPO_PUBLIC_DEV_BIZ_BASIC_PASSWORD=
+EXPO_PUBLIC_DEV_BIZ_ADMIN_EMAIL=
+EXPO_PUBLIC_DEV_BIZ_ADMIN_PASSWORD=
 ```
 
 ## Who to contact
 
-For questions about backend-related variables (API URLs, keys), contact the backend owner — see [Contacts & ownership](./contacts.md). This section is a placeholder until that contact is filled in.
+For questions about environment variables (API URLs, keys), contact the app / product owner — see [Contacts & ownership](./contacts.md). This section is a placeholder until that contact is filled in.

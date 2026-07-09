@@ -4,17 +4,24 @@ title: Forms
 
 # Forms
 
-We use React Hook Form for all forms — no plain controlled `useState` inputs for anything beyond a single, trivial field.
+We use React Hook Form + Zod for all forms — no plain controlled `useState` inputs for anything beyond a single, trivial field. Validation lives in a Zod schema, wired up via `@hookform/resolvers/zod`.
 
 ## Basic pattern
 
 ```tsx
-type UsernameFormValues = {
-  username: string;
-};
+import { useForm, Controller } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+
+const usernameFormSchema = z.object({
+  username: z.string().min(1, 'Username is required'),
+});
+
+type UsernameFormValues = z.infer<typeof usernameFormSchema>;
 
 function UsernameForm() {
   const { control, handleSubmit, formState: { errors } } = useForm<UsernameFormValues>({
+    resolver: zodResolver(usernameFormSchema),
     defaultValues: { username: '' },
   });
 
@@ -27,7 +34,6 @@ function UsernameForm() {
       <Controller
         control={control}
         name="username"
-        rules={{ required: 'Username is required' }}
         render={({ field }) => (
           <TextInput value={field.value} onChangeText={field.onChange} />
         )}
@@ -41,6 +47,6 @@ function UsernameForm() {
 
 ## Conventions
 
-- Define a `type <FormName>Values = {...}` for every form's shape.
-- Validation rules live inline via `rules={...}` for simple cases. For more complex validation, use a schema library (e.g. Zod) with `@hookform/resolvers` — check with the team before introducing a new validation library.
+- Define a Zod schema (`<formName>Schema`) for every form's shape, and derive the type from it with `z.infer<typeof <formName>Schema>` — don't hand-write a separate `type` alongside the schema.
+- Validation rules live in the schema (`.min()`, `.email()`, `.refine()`, etc.), not inline via `rules={...}` on `Controller`. This keeps validation testable independent of the component and reusable if the same shape is validated elsewhere (e.g. on submit in `api.ts`).
 - Submission logic (the actual API call) lives in the feature's `api.ts`, not inline in the component — the form component calls it, it doesn't define it.

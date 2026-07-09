@@ -27,5 +27,5 @@ We use **Sentry** for crash and error reporting from day one.
     // show user-facing feedback here
   }
   ```
-- **Add context before reporting**, where useful, so errors are actionable in Sentry (e.g. `Sentry.setContext('feature', { name: 'business-portal' })`).
+- **Add context before reporting**, where useful, so errors are actionable in Sentry (e.g. `Sentry.setContext('feature', { name: 'document-signing' })`).
 - **Avoid `console.log` in committed code** for debugging — remove it before opening a PR (this is on the self-review checklist). `console.warn`/`console.error` are fine for genuinely actionable warnings.

@@ -29,11 +29,16 @@ This page gets a new contributor from zero to a running app on their machine.
    cp .env.example .env
    ```
    See [Environment variables](./environment-variables.md) for where to find real values.
-4. Start the app:
+4. Build and install the dev client (first run only, or after adding a native dependency):
+   ```
+   npx expo run:ios
+   ```
+   We use `expo-dev-client`, not Expo Go — the app includes native modules (e.g. Sentry) that plain Expo Go doesn't support. This step builds a custom dev client and installs it on the simulator (or a connected physical device with `npx expo run:ios --device`).
+5. Day to day, start the bundler:
    ```
    npx expo start
    ```
-5. Run on iOS simulator by pressing `i` in the terminal, or scan the QR code with Expo Go on a physical device.
+   Then open the app: press `i` in the terminal for the iOS simulator, or scan the QR code **from the dev client app you installed in step 4** on a physical device — not Expo Go.
 
 ## Before you start contributing
 
