@@ -18,9 +18,9 @@ const config: DocsThemeConfig = {
     dark: '17,17,17',
   },
   project: {
-    link: 'https://github.com/elias-tawqi3i/tawqi3i',
+    link: 'https://github.com/elias-tawqi3i/app-docs',
   },
-  docsRepositoryBase: 'https://github.com/elias-tawqi3i/tawqi3i',
+  docsRepositoryBase: 'https://github.com/elias-tawqi3i/app-docs',
   footer: {
     content: 'Tawqi3i Mobile Team',
   },

@@ -1,7 +1,7 @@
 {
-  "name": "nextra-docs-template",
+  "name": "app-docs",
   "version": "0.0.1",
-  "description": "Nextra docs template",
+  "description": "Documentation site for the Tawqi3i mobile app",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,14 +9,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shuding/nextra-docs-template.git"
+    "url": "git+https://github.com/elias-tawqi3i/app-docs.git"
   },
-  "author": "Shu Ding <g@shud.in>",
+  "author": "Elias Naffaa",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/shuding/nextra-docs-template/issues"
+    "url": "https://github.com/elias-tawqi3i/app-docs/issues"
   },
-  "homepage": "https://github.com/shuding/nextra-docs-template#readme",
+  "homepage": "https://github.com/elias-tawqi3i/app-docs#readme",
   "dependencies": {
     "next": "^14.2.5",
     "nextra": "^3.3.1",
